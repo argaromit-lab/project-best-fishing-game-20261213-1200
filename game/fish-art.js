@@ -865,7 +865,7 @@ export function drawFish(c,f,x,y,size=80,t=0,dir=1,detail=true){
  c.save();
  c.translate(x,y);
  c.scale(scale*dir,scale);
- c.rotate(Math.sin(t*2+f.id)*.018);
+ c.rotate(Math.sin(t*2+f.id)*.032);
  if(['ray'].includes(f.shape))drawRay(c,f,pal,t,detail);
  else if(f.shape==='jelly')drawJelly(c,f,pal,t,detail);
  else if(f.shape==='horse')drawHorse(c,f,pal,t,detail);
@@ -873,5 +873,39 @@ export function drawFish(c,f,x,y,size=80,t=0,dir=1,detail=true){
  else if(f.shape==='squid')drawSquid(c,f,pal,t,detail);
  else if(f.shape==='puffer'||f.shape==='disc')drawPuffer(c,f,pal,t,detail);
  else drawElongated(c,f,pal,t,detail);
+ c.restore();
+}
+
+// A swimming layer for the star fish: the portrait is drawn once into an
+// offscreen buffer, then blitted in narrow columns whose vertical offset
+// follows a travelling wave from tail to head. This bends the whole animal
+// (body, fins, scales and glow together) instead of sliding a rigid sprite,
+// so the catch thrashes instead of hanging like a sticker on the line.
+let swimBuffer=null;
+const VERTICAL={horse:1,jelly:1};
+export function drawFishSwim(c,f,x,y,size,t,dir=1,detail=true,strength=1){
+ if(VERTICAL[f.shape])return drawFish(c,f,x,y,size,t,dir,detail);
+ if(!swimBuffer)swimBuffer=document.createElement('canvas');
+ // Round the workspace to 16px steps so per-frame sizing does not thrash
+ // the canvas allocation while the catch moves.
+ const gw=Math.ceil(size/16)*16,w=Math.ceil(gw*3.4/2)*2,h=Math.ceil(gw*2.1/2)*2;
+ if(swimBuffer.width!==w||swimBuffer.height!==h){swimBuffer.width=w;swimBuffer.height=h;}
+ const s=swimBuffer.getContext('2d'),cx=swimBuffer.width>>1,cy=swimBuffer.height>>1;
+ s.clearRect(0,0,swimBuffer.width,swimBuffer.height);
+ drawFish(s,f,cx,cy,size,t,1,detail);
+ // Amplitude grows toward the tail; the head keeps a slow, living sway.
+ const amp=size*.105*strength,phase=t*3.4+f.id*.7;
+ const cols=Math.max(26,Math.round(swimBuffer.width/9));
+ c.save();
+ c.translate(x,y);
+ if(dir<0)c.scale(-1,1);
+ for(let i=0;i<cols;i++){
+  const sx=Math.round(i*swimBuffer.width/cols),sx2=Math.round((i+1)*swimBuffer.width/cols),sw=sx2-sx;
+  if(sw<=0)continue;
+  const q=(sx+sw*.5)/swimBuffer.width,tail=1-q;
+  const dy=-amp*Math.pow(tail,1.35)*Math.sin(phase+tail*3.1)-amp*.16*Math.sin(phase-1.15)*q*q;
+  // One-pixel overlap hides the hairline seams between fractional columns.
+  c.drawImage(swimBuffer,sx,0,sw+1,swimBuffer.height,sx-cx,dy-cy,sw+1,swimBuffer.height);
+ }
  c.restore();
 }
