@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071f32"><title>Lumenwake · A sea of lost constellations</title>
+  <link rel="stylesheet" href="style.css">
+<style id="gesso-text-wrap">h1,h2,h3{text-wrap:balance}p,li,figcaption,blockquote{text-wrap:pretty}</style>
+<style id="gesso-font-smoothing">html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}</style>
+</head>
+<body>
+  <canvas id="sea" aria-label="An animated ocean. Use the Cast button or hold Space to cast, then follow the fishing cues."></canvas>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Lumenwake home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v24M6 12l10 14 10-14M3 27q13 7 26 0M11 8l5-6 5 6"></path></svg><span>LUMENWAKE<small>A sea of lost constellations</small></span></a>
+    <div class="voyage"><span id="zoneLabel">The Lantern Shoals</span><small id="conditions">Day 1 · Dusk · Clear</small></div>
+    <div class="wallet"><small>Expedition funds</small><strong id="money">240 <span>◈</span></strong></div>
+    <button id="sound" class="icon-button" aria-label="Enable sound" title="Sound">Sound off</button>
+    <button id="pause" class="icon-button" aria-label="Pause game">Ⅱ</button>
+  </header>
+  <aside class="left-rail">
+    <button class="rail-button" data-panel="chart"><span class="nav-icon">⌖</span><span>Sea chart<kbd>M</kbd></span></button>
+    <button class="rail-button" data-panel="bestiary"><span class="nav-icon">♧</span><span>Field guide<kbd>B</kbd></span></button>
+    <button class="rail-button" data-panel="shop"><span class="nav-icon">⚒</span><span>Outfitter<kbd>G</kbd></span></button>
+    <button class="rail-button" data-panel="inventory"><span class="nav-icon">▤</span><span>Catch log<kbd>I</kbd></span></button>
+  </aside>
+  <aside id="mission" class="mission"><small>THE CONSTELLATION PROJECT</small><h2>Bring the stars home.</h2><p id="missionText">Discover 3 species to kindle the first beacon.</p><div class="beacons" aria-label="Expedition milestones"><i></i><i></i><i></i><i></i><i></i></div><small id="missionCount">0 / 30 species discovered</small></aside>
+  <div class="depth-rail"><small>DEPTH</small><strong id="depth">0 m</strong><div class="depth-track"><i id="depthMarker"></i></div><small id="maxDepth">60 m</small></div>
+  <div id="worldLabel" class="world-label"><h1>Something down there<br>is made of starlight.</h1><p>Cast into the glow. Follow what pulls back.</p><button id="begin" class="primary">Make your first cast <span>Space</span></button></div>
+  <section id="fight" class="fight-panel" hidden aria-live="polite"><div class="fight-heading"><div><small id="fishRarity">COMMON</small><h2 id="fishName">A light on the line</h2></div><strong id="pullCue">← Lean left</strong></div><div class="meter-label"><span>Line tension <b id="tensionValue">35%</b></span><small>Ease off before red</small></div><div class="tension-track"><div class="safe-zone"></div><i id="tensionFill"></i></div><div class="meter-label"><span>Fish stamina</span><b id="staminaValue">100%</b></div><div class="stamina-track"><i id="staminaFill"></i></div><p id="fightHint">Hold Space to reel. A / D to counter the pull.</p></section>
+  <section class="bottom-bar">
+    <div class="loadout"><small id="rodLabel">Driftwood rod</small><strong id="baitLabel">Glow grub <span>∞</span></strong><button id="baitCycle" title="Change lure">Change lure</button></div>
+    <div class="cast-station"><p id="cue" aria-live="polite">Hold to charge. Release to cast into a glowing current.</p><div id="chargeTrack" class="charge-track" hidden><i id="chargeFill"></i><span></span></div><button id="cast" class="primary cast-button">Hold to cast <kbd>Space</kbd></button><div id="leanButtons" hidden><button id="leanLeft" aria-label="Lean left">←</button><button id="leanRight" aria-label="Lean right">→</button></div></div>
+    <div class="consumables"><button id="sonar" title="Reveal fish for 15 seconds. Shortcut Q.">⌁ <span>Sonar <b id="sonarCount">3</b></span><kbd>Q</kbd></button><button id="chum" title="Attract rare fish for one cast. Shortcut E.">⋆ <span>Stardust <b id="chumCount">2</b></span><kbd>E</kbd></button></div>
+  </section>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="panel"><div class="panel-head"><div><small id="panelSubtitle">Expedition journal</small><h2 id="panelTitle">Field guide</h2></div><button id="closePanel" class="icon-button" aria-label="Close panel">✕</button></div><div id="panelBody"></div></dialog>
+  <dialog id="catchDialog" class="catch-dialog"><small id="catchEyebrow">A NEW DISCOVERY</small><canvas id="catchArt" width="560" height="220"></canvas><span id="catchRarity" class="rarity">Common</span><h2 id="catchName">Lantern sprat</h2><p id="catchLore"></p><div class="catch-stats"><div><small>Weight</small><strong id="catchWeight"></strong></div><div><small>Market value</small><strong id="catchValue"></strong></div><div><small>Your record</small><strong id="catchRecord"></strong></div></div><div class="catch-actions"><button id="keep" class="primary">Keep in hold</button><button id="release" class="secondary">Release · +research</button></div><small class="catch-foot">Every discovery stays in your field guide.</small></dialog>
+  <dialog id="pauseDialog" class="small-dialog"><h2>The sea can wait.</h2><p>Your expedition is paused.</p><button id="resume" class="primary">Return to the water</button><button id="saveQuit" class="secondary">Save expedition</button><p><small>Progress saves automatically in this browser.</small></p></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

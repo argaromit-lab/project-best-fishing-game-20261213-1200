@@ -1,0 +1,7 @@
+.env
+.makefun-kit/
+out/
+out-a/
+out-b/
+__pycache__/
+transcripts.tar.gz

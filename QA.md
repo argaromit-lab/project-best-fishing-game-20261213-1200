@@ -1,0 +1,33 @@
+# Lumenwake verification
+
+Implemented: offline Canvas fishing game, thirty species, five seas and rarity tiers, seven fight behaviors, casting-depth selection, weather weighting, countersteering, tension/slack failures, stamina, catch records, keep/release, sales, four gear tracks, lures, supplies, local saves and procedural audio. Thirty discoveries complete the constellation; record hunting continues afterward.
+
+## Executed checks
+
+- `node tests/simulation-check.mjs`: six checks pass, including a skill-policy catch for all thirty species, deterministic seeded replay, purchase bounds, travel prerequisites and supply bounds. These are headless fixtures, not thirty browser-played encounters.
+- `python tests/browser-playtest.py`: real keyboard/pointer inputs cover cast, bite, hook, two landed fish, a missed/slack fish, snapped line, retry, sale, upgrade, lure and supply purchase, release research, sonar/chum, guide filters, chart locks, pause/resume and reload. Captures under `screenshots/` come directly from these browser runs.
+- Browser geometry checks at 1280×800, 1440×900, 768×900 and 390×844: no horizontal page or panel overflow. Fonts checked through `document.fonts.check`; SVG `getBBox` and element rectangles recorded in `.makefun-kit/browser-report.json`. Browser console/runtime and failed requests: zero in executed playtests. This does not prove every possible string or device state free of clipping.
+- `node --check` on game modules and server: pass.
+- Mandatory vendor library SHA-256 matches the kit: `dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129`.
+- Two `MAKEFUN_OUTPUT_DIR=... node main.ts` executions produced identical dossier SHA-256 before final screenshot refresh. Re-run after final captures to verify the committed deliverable.
+- Local Chromium 159, Windows, 1280×800: 90 animation intervals measured median 16.7 ms, p95 18.2 ms. This is headless timing, not display or mobile performance certification.
+
+## Review and corrections
+
+Systems self-review: tested skill policy against no-input and continuous-reel policies; the latter two lose. Gear and lure purchases affect the simulation rather than only labels. Travel requires both vessel rating and discovery count.
+
+Player-experience self-review: moved the duel panel away from the fish and line, removed the redundant location kicker, removed distracting mission copy during duels, and added a backed mobile mission panel. Contextual casting, bite, surge and recovery cues teach through play.
+
+Technical self-review: fixed loss of the unresolved catch when reloading the catch popup. Reload restores the decision without increasing catch count again. Catch decisions stop simulation time. Saves and bounded catch history prevent repeated sales and duplicated rewards.
+
+Competition self-review: authored game runs offline, source is split by responsibility, root main.ts packages the mandatory unchanged dossier library, and four real 1280×800 JPEG captures are each below 256 KiB. No screenshot is composited or retouched.
+
+Anti-slop verdict: severity 1 → clean after fixes. `hero-kicker-eyebrow`: one hit, automatically removed. Recheck: PASS, severity 0, no advisories. One external stylesheet means style-dependent detector coverage is partial; actual screenshot review complements it.
+
+## Limitations
+
+Leaderboard placements are blind; no current #1 reference is available. Standalone external critics were attempted: Mistral had no available officially priced vision model; Groq returned HTTP 400. No critic score is claimed. A separate auditor request failed upstream. The reviews above are self-review, not independent verdicts.
+
+Human fun/learnability, listening quality, full end-to-end thirty-discovery progression, touch play on physical devices, and accessibility with assistive technology remain unverified. Species share body archetypes and seven behavior families; the roster is not thirty independent AI algorithms. Water is procedural Canvas interference/ripples, not a GPU shader. No official server grade or placement has been obtained. Push and submission remain separate from local preparation.
+
+The official kit preflight against the worktree and recorded transcript bundle completed with **16 passed, 0 failed, 7 skipped, 5 deferred to submission**. Authored coverage: **97.2%**. The bundled logs were automatically redacted (including ten credential matches). Gitleaks is unavailable locally. This local check is not server acceptance; repository ownership, public commit, signature and entry status are checked on submission.
