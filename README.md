@@ -4,7 +4,7 @@
 [![Rank](https://make.fun/badge/best-fishing-game-20261213-1200/argaromit-lab/project-best-fishing-game-20261213-1200/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 [![Reward](https://make.fun/badge/best-fishing-game-20261213-1200/argaromit-lab/project-best-fishing-game-20261213-1200/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 
-A sea of lost constellations. An original, entirely procedural fishing expedition for the make.fun bounty [Make the best fishing game](https://make.fun/bounty/best-fishing-game-20261213-1200).
+A sea of lost constellations and thirty luminous sea monsters. An original, entirely procedural fishing expedition for the make.fun bounty [Make the best fishing game](https://make.fun/bounty/best-fishing-game-20261213-1200).
 
 ## Play
 

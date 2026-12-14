@@ -1,11 +1,13 @@
 import {SPECIES,ZONES} from './species.js';
 import {anglerPose} from './angler-animation.js';
 import {fishPalette} from './fish-colors.js';
+import {monsterLayer} from './monster-anatomy.js';
 const TAU=Math.PI*2;
 const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 function path(c,points,fill,stroke=null,width=1){c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}}
 function ellipse(c,x,y,rx,ry,color){c.beginPath();c.ellipse(x,y,Math.abs(rx),Math.abs(ry),0,0,TAU);c.fillStyle=color;c.fill();}
 export function drawFish(c,f,x,y,size=80,t=0,dir=1,detail=true){
+ monsterLayer(c,f,x,y,size,t,dir,false,detail);
  c.save();c.translate(x,y);c.scale(size/100*dir,size/100);c.rotate(Math.sin(t*2+f.id)*.025);const wave=Math.sin(t*3+f.id)*7,shape=f.shape;
  const [back,body,belly,accent]=fishPalette(f),col=c.createLinearGradient(0,-30,0,28);
  col.addColorStop(0,back);col.addColorStop(.4,body);col.addColorStop(.72,belly);col.addColorStop(1,back);
@@ -57,7 +59,8 @@ export function drawFish(c,f,x,y,size=80,t=0,dir=1,detail=true){
    c.globalAlpha=.55;c.strokeStyle=belly;c.lineWidth=1.4;c.beginPath();c.moveTo(long?-70:-25,-7);c.quadraticCurveTo(0,-13,29,-5);c.stroke();c.restore();
    for(let i=0;i<5;i++){ellipse(c,-16+i*8,Math.sin(i+f.pattern)*7,1.15,1.15,i%2?accent:belly);}
   }
- c.restore();
+  c.restore();
+  monsterLayer(c,f,x,y,size,t,dir,true,detail);
 }
 export class OceanRenderer {
  constructor(canvas,sim){this.canvas=canvas;this.c=canvas.getContext('2d');this.sim=sim;this.w=0;this.h=0;this.particles=[];this.rings=[];this.shake=0;this.catchFlash=0;this.pointer={x:.66,y:.65};this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;this.resize();window.addEventListener('resize',()=>this.resize());}

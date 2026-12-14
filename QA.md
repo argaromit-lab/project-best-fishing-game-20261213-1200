@@ -1,5 +1,11 @@
 # Lumenwake verification
 
+## Monster roster update
+
+All thirty species now have monster names and lore, silhouette-changing spines, hooked appendages, layered jaws or radial tooth rings, glowing eyes and armored ribs. Ray monsters have scythe wings; Eventide Hydra has two additional horned heads. The same renderer draws underwater creatures, hooked catches, catch reveals and guide illustrations. Stable species IDs preserve existing records and saves; simulation balance remains unchanged.
+
+Executed `node tests/simulation-check.mjs` (six groups passed), `python tests/browser-playtest.py` (47/47 passed), and `.makefun-kit/monster-gallery.py` (30 unique names, 30 unique lore entries, zero browser errors). Inspected all thirty rendered monsters together and the real catch screens. Monster art is procedural stylization; seven behavior families remain, rather than thirty separate AI systems.
+
 ## Visual polish update
 
 Added thirty species-specific body palettes with shaded backs, luminous bellies, fin accents and clipped scale highlights. Added gravity-driven water droplets, brief splash crowns, expanding foam rings and bounded surge spray. Added articulated angler poses for charge, cast follow-through, reeling and tension counterbalance; line attachment uses the same pose transform as the rod tip. Feet remain anchored to the skiff, with moving elbows, wrists, hood and scarf.

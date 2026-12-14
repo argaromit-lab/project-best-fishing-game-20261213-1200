@@ -1,3 +1,4 @@
+import {MONSTER_NAMES,MONSTER_LORE} from './monster-anatomy.js';
 export const RARITIES = ['Common','Uncommon','Rare','Epic','Mythic'];
 export const COLORS = ['#bee6d7','#8de6a8','#86d7ff','#d6a5ff','#ffd087'];
 export const ZONES = [
@@ -40,7 +41,7 @@ const rows = [
  ['Last-light leviathan','whale','surge',80,260,'Mist','The last star to go out will become the first light inside its heart.'],
  ['Orrery dragon','dragon','dart',55,180,'Clear','A constellation that refused to remain in the sky. Bring it home.']
 ];
-export const SPECIES = rows.map((r,i)=>({id:i,name:r[0],shape:r[1],behavior:r[2],min:r[3],max:r[4],weather:r[5],lore:r[6],tier:Math.floor(i/6),zone:Math.floor(i/6),depth:Math.round(ZONES[Math.floor(i/6)].depth*(.2+(i%6)*.12)),color:COLORS[Math.floor(i/6)],value:Math.round(22*Math.pow(2.25,Math.floor(i/6))*(1+(i%6)*.18)),length:Math.round(12+Math.sqrt(r[4])*14),pattern:i%6}));
+export const SPECIES = rows.map((r,i)=>({id:i,name:MONSTER_NAMES[i],shape:r[1],behavior:r[2],min:r[3],max:r[4],weather:r[5],lore:MONSTER_LORE[i],tier:Math.floor(i/6),zone:Math.floor(i/6),depth:Math.round(ZONES[Math.floor(i/6)].depth*(.2+(i%6)*.12)),color:COLORS[Math.floor(i/6)],value:Math.round(22*Math.pow(2.25,Math.floor(i/6))*(1+(i%6)*.18)),length:Math.round(12+Math.sqrt(r[4])*14),pattern:i%6}));
 export const BEHAVIORS = {weave:'Weaver · counter its changing direction',dart:'Darter · fast bursts, then a short rest',pulse:'Pulsar · release during inflation',glide:'Glider · steady pull, long recovery',burrow:'Diver · builds pressure at depth',surge:'Surger · release during the red wake',ambush:'Ambusher · feints before a hard pull'};
 export const LURES = [
  {name:'Glow grub',description:'Balanced. Draws all local species.',shape:null,cost:0},
