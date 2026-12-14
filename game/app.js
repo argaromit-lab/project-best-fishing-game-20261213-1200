@@ -10,6 +10,9 @@ const advance=sim.update.bind(sim);
 sim.update=dt=>{if(sim.state!=='caught')advance(dt);};
 const updateUI=ui.update.bind(ui);
 ui.update=dt=>{updateUI(dt);$('mission').hidden=sim.state==='fight';};
+// Freeze the presentation as well as simulation while a modal pauses the expedition.
+const drawFrame=renderer.render.bind(renderer);
+renderer.render=dt=>{if(!sim.paused)drawFrame(dt);};
 // Inputs become simulation intents; the fixed step owns every gameplay transition.
 const held=new Set();let pointerHeld=false,leanTouch=0;
 function press(){if(ui.panel||$('pauseDialog').open||$('catchDialog').open)return;sim.press();}

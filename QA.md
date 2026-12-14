@@ -9,7 +9,7 @@ Implemented: offline Canvas fishing game, thirty species, five seas and rarity t
 - Browser geometry checks at 1280×800, 1440×900, 768×900 and 390×844: no horizontal page or panel overflow. Fonts checked through `document.fonts.check`; SVG `getBBox` and element rectangles recorded in `.makefun-kit/browser-report.json`. Browser console/runtime and failed requests: zero in executed playtests. This does not prove every possible string or device state free of clipping.
 - `node --check` on game modules and server: pass.
 - Mandatory vendor library SHA-256 matches the kit: `dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129`.
-- Two `MAKEFUN_OUTPUT_DIR=... node main.ts` executions produced identical dossier SHA-256 before final screenshot refresh. Re-run after final captures to verify the committed deliverable.
+- Two `MAKEFUN_OUTPUT_DIR=... node main.ts` executions produced identical dossier SHA-256. Final packaging hashes are retained in the local validation logs; these certify byte determinism, not gameplay quality.
 - Local Chromium 159, Windows, 1280×800: 90 animation intervals measured median 16.7 ms, p95 18.2 ms. This is headless timing, not display or mobile performance certification.
 
 ## Review and corrections
@@ -18,7 +18,7 @@ Systems self-review: tested skill policy against no-input and continuous-reel po
 
 Player-experience self-review: moved the duel panel away from the fish and line, removed the redundant location kicker, removed distracting mission copy during duels, and added a backed mobile mission panel. Contextual casting, bite, surge and recovery cues teach through play.
 
-Technical self-review: fixed loss of the unresolved catch when reloading the catch popup. Reload restores the decision without increasing catch count again. Catch decisions stop simulation time. Saves and bounded catch history prevent repeated sales and duplicated rewards.
+Technical self-review: fixed loss of the unresolved catch when reloading the catch popup. Reload restores the decision without increasing catch count again. Catch decisions stop simulation time. Pause now freezes presentation redraws as well as simulation; the regression compares the canvas PNG bytes directly. Saves and bounded catch history prevent repeated sales and duplicated rewards.
 
 Competition self-review: authored game runs offline, source is split by responsibility, root main.ts packages the mandatory unchanged dossier library, and four real 1280×800 JPEG captures are each below 256 KiB. No screenshot is composited or retouched.
 

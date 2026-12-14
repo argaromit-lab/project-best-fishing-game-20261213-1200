@@ -9,7 +9,7 @@ export function drawFish(c,f,x,y,size=80,t=0,dir=1,detail=true){
  if(shape==='ray'){
   c.beginPath();c.moveTo(42,0);c.bezierCurveTo(14,-8,-4,-58-wave,-55,-48);c.quadraticCurveTo(-25,0,-55,48);c.bezierCurveTo(-5,58+wave,15,8,42,0);c.fillStyle=col;c.fill();c.shadowBlur=0;
   c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.moveTo(-28,0);c.quadraticCurveTo(-67,wave,-100,10+wave);c.stroke();ellipse(c,1,0,22,13,'#205a65');
-  for(let i=0;i<7;i++){ellipse(c,-12+i*5,-8+(i%2)*16,1.8,1.8,'#e1fff2');} 
+  for(let i=0;i<7;i++){ellipse(c,-12+i*5,-8+(i%2)*16,1.8,1.8,'#e1fff2');}
  }else if(shape==='jelly'){
   c.beginPath();c.arc(7,0,28,Math.PI,TAU);c.quadraticCurveTo(37,16,7,8);c.quadraticCurveTo(-22,16,-21,0);c.fillStyle=col;c.fill();c.shadowBlur=0;
   for(let i=0;i<7;i++){c.strokeStyle=i%2?col:'#92e6d4';c.lineWidth=i%2?1.2:2;c.beginPath();c.moveTo(-16+i*8,8);c.bezierCurveTo(-20+i*8+wave,30,-5+i*8-wave,45, -16+i*8+wave,65+i%3*8);c.stroke();}
