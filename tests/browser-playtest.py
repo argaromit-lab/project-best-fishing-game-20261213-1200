@@ -29,7 +29,7 @@ def land(page,capture=False):
         if direction!=actual:
             if direction: page.keyboard.up(direction)
             page.keyboard.down(actual);direction=actual
-        if capture and not captured and s['progress']>.35:
+        if capture and not captured and s['progress']>.4 and not s['surging'] and s['tension']<.72:
             page.screenshot(path=str(ROOT/'screenshots/01-line-and-water.jpg'),type='jpeg',quality=87)
             captured=True
         report['trace'].append({k:s[k] for k in ['state','time','fish','tension','stamina','progress','pull','surging']})
