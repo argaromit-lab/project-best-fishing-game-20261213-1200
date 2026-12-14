@@ -1,5 +1,11 @@
 # Lumenwake verification
 
+## Visual polish update
+
+Added thirty species-specific body palettes with shaded backs, luminous bellies, fin accents and clipped scale highlights. Added gravity-driven water droplets, brief splash crowns, expanding foam rings and bounded surge spray. Added articulated angler poses for charge, cast follow-through, reeling and tension counterbalance; line attachment uses the same pose transform as the rod tip. Feet remain anchored to the skiff, with moving elbows, wrists, hood and scarf.
+
+Validation: `python tests/browser-playtest.py` passed all 47 checks after the visual update. `node tests/simulation-check.mjs` passed all six scenario groups. `python .makefun-kit/polish-check.py` verified 30 distinct palettes, four distinct action poses, a 180-particle/24-ring cap, full particle cleanup, reduced-motion loading and no browser errors. Actual wind-up, splash, hooked-fish and catch renders were inspected. These changes affect presentation only; human assessment of animation feel remains unverified. Critic service limitations documented below still apply.
+
 Implemented: offline Canvas fishing game, thirty species, five seas and rarity tiers, seven fight behaviors, casting-depth selection, weather weighting, countersteering, tension/slack failures, stamina, catch records, keep/release, sales, four gear tracks, lures, supplies, local saves and procedural audio. Thirty discoveries complete the constellation; record hunting continues afterward.
 
 ## Executed checks
